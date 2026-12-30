@@ -1,0 +1,7 @@
+# Only what the API needs, so the Docker image stays smaller.
+numpy>=1.26,<3
+scikit-learn==1.10.0
+drain3==0.9.11
+torch>=2.6,<3
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
