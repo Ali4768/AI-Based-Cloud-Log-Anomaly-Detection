@@ -1,0 +1,9 @@
+{
+  "best_model": "lstm",
+  "thresholds": {
+    "keyword_baseline": 0.5,
+    "isolation_forest": 0.5057830234551594,
+    "lstm": 6.108783483505249
+  },
+  "vocab_size": 22
+}

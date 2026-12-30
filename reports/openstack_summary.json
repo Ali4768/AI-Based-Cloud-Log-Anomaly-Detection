@@ -1,0 +1,10 @@
+{
+  "log_lines": 207820,
+  "lines_with_vm": 57748,
+  "vms_total": 2069,
+  "vms_normal": 2065,
+  "vms_abnormal": 4,
+  "abnormal_percent": 0.19,
+  "labelled_ids_not_in_logs": 0,
+  "vms_in_more_than_one_file": 1
+}

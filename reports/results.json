@@ -1,0 +1,132 @@
+{
+  "dataset": "HDFS_v1 from LogHub, random 10% of blocks",
+  "split": {
+    "train": {
+      "blocks": 34468,
+      "abnormal": 1072
+    },
+    "validation": {
+      "blocks": 11489,
+      "abnormal": 409
+    },
+    "test": {
+      "blocks": 11490,
+      "abnormal": 145
+    }
+  },
+  "templates": 18,
+  "best_model_on_validation": "lstm",
+  "thresholds": {
+    "keyword_baseline": 0.5,
+    "isolation_forest": 0.5057830234551594,
+    "lstm": 6.108783483505249
+  },
+  "validation_results": {
+    "keyword_baseline": {
+      "precision": 1.0,
+      "recall": 0.6479,
+      "f1": 0.7864,
+      "f1_95_range": [
+        0.7515,
+        0.8193
+      ],
+      "average_precision": 0.6605,
+      "tn": 11080,
+      "fp": 0,
+      "fn": 144,
+      "tp": 265
+    },
+    "isolation_forest": {
+      "precision": 0.6945,
+      "recall": 0.7115,
+      "f1": 0.7029,
+      "f1_95_range": [
+        0.6658,
+        0.7376
+      ],
+      "average_precision": 0.5411,
+      "tn": 10952,
+      "fp": 128,
+      "fn": 118,
+      "tp": 291
+    },
+    "lstm": {
+      "precision": 0.8608,
+      "recall": 0.9976,
+      "f1": 0.9241,
+      "f1_95_range": [
+        0.9032,
+        0.941
+      ],
+      "average_precision": 0.9474,
+      "tn": 11014,
+      "fp": 66,
+      "fn": 1,
+      "tp": 408
+    }
+  },
+  "test_results": {
+    "keyword_baseline": {
+      "precision": 1.0,
+      "recall": 0.5931,
+      "f1": 0.7446,
+      "f1_95_range": [
+        0.6767,
+        0.8039
+      ],
+      "average_precision": 0.5982,
+      "tn": 11345,
+      "fp": 0,
+      "fn": 59,
+      "tp": 86,
+      "response_time": {
+        "median_ms": 0.154,
+        "p95_ms": 0.216
+      }
+    },
+    "isolation_forest": {
+      "precision": 0.115,
+      "recall": 0.2276,
+      "f1": 0.1528,
+      "f1_95_range": [
+        0.108,
+        0.2026
+      ],
+      "average_precision": 0.0434,
+      "tn": 11091,
+      "fp": 254,
+      "fn": 112,
+      "tp": 33,
+      "response_time": {
+        "median_ms": 9.193,
+        "p95_ms": 9.677
+      }
+    },
+    "lstm": {
+      "precision": 0.5754,
+      "recall": 1.0,
+      "f1": 0.7305,
+      "f1_95_range": [
+        0.6828,
+        0.7761
+      ],
+      "average_precision": 0.9182,
+      "tn": 11238,
+      "fp": 107,
+      "fn": 0,
+      "tp": 145,
+      "response_time": {
+        "median_ms": 0.442,
+        "p95_ms": 0.519
+      }
+    }
+  },
+  "training_seconds": {
+    "isolation_forest": 0.4,
+    "lstm": 23.2
+  },
+  "lstm_parameters": 27222,
+  "test_normal_blocks_with_a_sequence_seen_in_training": 0.9746,
+  "test_abnormal_blocks_with_a_sequence_seen_in_training": 0.0,
+  "machine": "Linux x86_64, Python 3.13.18, PyTorch 2.16.0+cpu"
+}
