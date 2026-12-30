@@ -1,0 +1,34 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install packages
+        run: |
+          pip install "torch>=2.6,<3" --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+      - name: Run tests
+        run: python -m pytest -q
+      - name: Build the Docker image and try the API
+        if: hashFiles('models/metadata.json') != ''
+        run: |
+          docker build -t log-anomaly .
+          docker run -d --name api -p 8000:8000 log-anomaly
+          curl --silent --show-error --fail --retry 20 --retry-delay 2 --retry-all-errors http://localhost:8000/health
+          curl --silent --show-error --fail -H "Content-Type: application/json" -d @examples/request.json http://localhost:8000/predict
+          docker logs api
