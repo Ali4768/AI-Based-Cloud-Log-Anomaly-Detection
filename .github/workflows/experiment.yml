@@ -1,0 +1,39 @@
+# Runs the full experiment on the real data and saves the results in the repo.
+# Start it by hand: Actions tab > Experiment > Run workflow.
+name: Experiment
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install packages
+        run: |
+          pip install "torch>=2.6,<3" --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+      - name: Download data
+        run: python -m src.download_data openstack hdfs
+      - name: Explore OpenStack
+        run: python -m src.explore_openstack
+      - name: Prepare HDFS
+        run: python -m src.prepare_hdfs
+      - name: Train and compare
+        run: python -m src.train
+      - name: Save results in the repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports models
+          git commit -m "Update results from experiment run ${{ github.run_id }}" || exit 0
+          git push
