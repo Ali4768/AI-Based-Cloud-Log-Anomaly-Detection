@@ -1,0 +1,13 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Data is large, so we download it instead of storing it in Git
+data/
+
+# Mac and secrets
+.DS_Store
+.env
