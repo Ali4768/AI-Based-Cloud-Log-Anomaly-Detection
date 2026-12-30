@@ -5,11 +5,15 @@ Run: python -m src.download_data openstack hdfs
 import hashlib
 import sys
 import tarfile
+import urllib.error
 import urllib.request
 from pathlib import Path
 
 RAW_DIR = Path("data/raw")
-BASE_URL = "https://zenodo.org/records/8196385/files"
+PAGE_URL = "https://zenodo.org/records/8196385"
+BASE_URL = f"{PAGE_URL}/files"
+USER_AGENT = ("cloud-log-anomaly-detection/1.0 "
+              "(+https://github.com/Ali4768/AI-Based-Cloud-Log-Anomaly-Detection)")
 # file name and the MD5 checksum published on the Zenodo page
 DATASETS = {
     "openstack": ("OpenStack.tar.gz", "66bd42c07837a094d9b0ea2d036b5713"),
@@ -36,10 +40,16 @@ def download(name):
     print(f"{file_name}: downloading...")
     partial = RAW_DIR / f"{file_name}.part"
     request = urllib.request.Request(f"{BASE_URL}/{file_name}?download=1",
-                                     headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(request, timeout=60) as response, open(partial, "wb") as file:
-        while block := response.read(1024 * 1024):
-            file.write(block)
+                                     headers={"User-Agent": USER_AGENT})
+    try:
+        with urllib.request.urlopen(request, timeout=60) as response, open(partial, "wb") as file:
+            while block := response.read(1024 * 1024):
+                file.write(block)
+    except urllib.error.URLError as error:
+        partial.unlink(missing_ok=True)
+        sys.exit(f"Problem: could not download {file_name} ({error}).\n"
+                 f"Download it in your browser from {PAGE_URL}\n"
+                 f"and move it to {RAW_DIR.resolve()}, then run this command again.")
     if md5_of(partial) != md5:
         partial.unlink()
         sys.exit("Problem: the download is damaged or has changed. Please try again.")
