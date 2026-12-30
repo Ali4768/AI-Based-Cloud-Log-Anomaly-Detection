@@ -3,7 +3,8 @@ import platform
 import sys
 from importlib.metadata import PackageNotFoundError, version
 
-PACKAGES = ["numpy", "pandas", "matplotlib", "scikit-learn", "drain3", "pytest"]
+PACKAGES = ["numpy", "pandas", "matplotlib", "scikit-learn", "drain3", "torch",
+            "fastapi", "uvicorn", "httpx", "pytest"]
 
 
 def missing_packages(packages):

@@ -1,6 +1,6 @@
-"""Download the OpenStack logs from LogHub (hosted on Zenodo) and unpack them.
+"""Download LogHub datasets from Zenodo and check they are not damaged.
 
-Run: python -m src.download_data
+Run: python -m src.download_data openstack hdfs
 """
 import hashlib
 import sys
@@ -8,11 +8,13 @@ import tarfile
 import urllib.request
 from pathlib import Path
 
-URL = "https://zenodo.org/records/8196385/files/OpenStack.tar.gz?download=1"
-MD5 = "66bd42c07837a094d9b0ea2d036b5713"  # published on the Zenodo page
 RAW_DIR = Path("data/raw")
-ARCHIVE = RAW_DIR / "OpenStack.tar.gz"
-OUT_DIR = RAW_DIR / "openstack"
+BASE_URL = "https://zenodo.org/records/8196385/files"
+# file name and the MD5 checksum published on the Zenodo page
+DATASETS = {
+    "openstack": ("OpenStack.tar.gz", "66bd42c07837a094d9b0ea2d036b5713"),
+    "hdfs": ("HDFS_v1.zip", "76a24b4d9a6164d543fb275f89773260"),
+}
 
 
 def md5_of(path):
@@ -24,31 +26,40 @@ def md5_of(path):
     return digest.hexdigest()
 
 
-def download():
-    """Download the archive, unless a correct copy is already here."""
-    if ARCHIVE.exists() and md5_of(ARCHIVE) == MD5:
-        print("Archive already downloaded.")
-        return
-    print("Downloading OpenStack logs (about 5 MB)...")
-    partial = ARCHIVE.with_suffix(".part")
-    request = urllib.request.Request(URL, headers={"User-Agent": "Mozilla/5.0"})
+def download(name):
+    """Download one dataset, unless a correct copy is already here."""
+    file_name, md5 = DATASETS[name]
+    path = RAW_DIR / file_name
+    if path.exists() and md5_of(path) == md5:
+        print(f"{file_name}: already downloaded")
+        return path
+    print(f"{file_name}: downloading...")
+    partial = RAW_DIR / f"{file_name}.part"
+    request = urllib.request.Request(f"{BASE_URL}/{file_name}?download=1",
+                                     headers={"User-Agent": "Mozilla/5.0"})
     with urllib.request.urlopen(request, timeout=60) as response, open(partial, "wb") as file:
         while block := response.read(1024 * 1024):
             file.write(block)
-    if md5_of(partial) != MD5:
+    if md5_of(partial) != md5:
         partial.unlink()
         sys.exit("Problem: the download is damaged or has changed. Please try again.")
-    partial.replace(ARCHIVE)
+    partial.replace(path)
+    print(f"{file_name}: checksum OK, {path.stat().st_size / 1e6:.1f} MB")
+    return path
 
 
 def main():
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    download()
-    print("Checksum OK. Unpacking...")
-    with tarfile.open(ARCHIVE) as archive:
-        archive.extractall(OUT_DIR, filter="data")
-    for path in sorted(p for p in OUT_DIR.rglob("*") if p.is_file()):
-        print(f"  {path.relative_to(OUT_DIR)}  {path.stat().st_size / 1e6:.2f} MB")
+    names = sys.argv[1:] or list(DATASETS)
+    unknown = set(names) - set(DATASETS)
+    if unknown:
+        sys.exit(f"Problem: unknown dataset {sorted(unknown)}. Choose from {list(DATASETS)}")
+    RAW_DIR.mkdir(parents=True, exist_ok=True)
+    for name in names:
+        path = download(name)
+        if name == "openstack":
+            with tarfile.open(path) as archive:
+                archive.extractall(RAW_DIR / "openstack", filter="data")
+        # The HDFS zip stays zipped: prepare_hdfs.py reads it directly to save disk space.
 
 
 if __name__ == "__main__":
