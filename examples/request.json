@@ -1,0 +1,25 @@
+{
+ "lines": [
+  "081109 203537 156 INFO dfs.DataNode$DataXceiver: Receiving block blk_6678472565712118087 src: /10.251.107.196:47828 dest: /10.251.107.196:50010",
+  "081109 203537 35 INFO dfs.FSNamesystem: BLOCK* NameSystem.allocateBlock: /user/root/rand/_temporary/_task_200811092030_0001_m_000324_0/part-00324. blk_6678472565712118087",
+  "081109 203542 157 INFO dfs.DataNode$DataXceiver: Receiving block blk_6678472565712118087 src: /10.251.107.196:37923 dest: /10.251.107.196:50010",
+  "081109 203543 223 INFO dfs.DataNode$DataXceiver: Receiving block blk_6678472565712118087 src: /10.251.198.33:39874 dest: /10.251.198.33:50010",
+  "081109 203648 159 INFO dfs.DataNode$PacketResponder: PacketResponder 1 for block blk_6678472565712118087 terminating",
+  "081109 203648 159 INFO dfs.DataNode$PacketResponder: Received block blk_6678472565712118087 of size 67108864 from /10.251.107.196",
+  "081109 203648 176 INFO dfs.DataNode$PacketResponder: PacketResponder 2 for block blk_6678472565712118087 terminating",
+  "081109 203648 176 INFO dfs.DataNode$PacketResponder: Received block blk_6678472565712118087 of size 67108864 from /10.251.107.196",
+  "081109 203648 225 INFO dfs.DataNode$PacketResponder: PacketResponder 0 for block blk_6678472565712118087 terminating",
+  "081109 203648 225 INFO dfs.DataNode$PacketResponder: Received block blk_6678472565712118087 of size 67108864 from /10.251.198.33",
+  "081109 203648 27 INFO dfs.FSNamesystem: BLOCK* NameSystem.addStoredBlock: blockMap updated: 10.251.39.179:50010 is added to blk_6678472565712118087 size 67108864",
+  "081109 203648 28 INFO dfs.FSNamesystem: BLOCK* NameSystem.addStoredBlock: blockMap updated: 10.251.107.196:50010 is added to blk_6678472565712118087 size 67108864",
+  "081109 203648 29 INFO dfs.FSNamesystem: BLOCK* NameSystem.addStoredBlock: blockMap updated: 10.251.198.33:50010 is added to blk_6678472565712118087 size 67108864",
+  "081109 203533 147 INFO dfs.DataNode$DataXceiver: Receiving block blk_-3102267849859399193 src: /10.251.215.50:58322 dest: /10.251.215.50:50010",
+  "081109 203533 148 INFO dfs.DataNode$DataXceiver: Receiving block blk_-3102267849859399193 src: /10.251.215.50:51482 dest: /10.251.215.50:50010",
+  "081109 203533 33 INFO dfs.FSNamesystem: BLOCK* NameSystem.allocateBlock: /user/root/rand/_temporary/_task_200811092030_0001_m_000249_0/part-00249. blk_-3102267849859399193",
+  "081109 203633 147 INFO dfs.DataNode$DataXceiver: writeBlock blk_-3102267849859399193 received exception java.net.SocketTimeoutException",
+  "081109 203634 190 INFO dfs.DataNode$PacketResponder: PacketResponder 2 for block blk_-3102267849859399193 terminating",
+  "081109 203634 190 INFO dfs.DataNode$PacketResponder: PacketResponder blk_-3102267849859399193 2 Exception java.io.EOFException",
+  "081109 204731 148 INFO dfs.DataNode$BlockReceiver: Exception in receiveBlock for block blk_-3102267849859399193 java.io.IOException: Connection reset by peer",
+  "081109 204731 148 INFO dfs.DataNode$DataXceiver: writeBlock blk_-3102267849859399193 received exception java.io.IOException: Connection reset by peer"
+ ]
+}
